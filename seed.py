@@ -45,6 +45,17 @@ users = [
         "avatar": "",
         "password": generate_password_hash("hari1234"),
         "createdAt": IST_NOW
+    },
+    {
+        "_id": "USR005",
+        "username": "kaif@admin",
+        "displayName": "Kaif Admin",
+        "email": "kaif.admin@splitpay.app",
+        "userType": "sa",
+        "phone": "919443417414",
+        "avatar": "",
+        "password": generate_password_hash("kaif@123"),
+        "createdAt": IST_NOW
     }
 ]
 

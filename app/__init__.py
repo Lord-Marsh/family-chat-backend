@@ -41,6 +41,10 @@ def create_app(config_name='default'):
     from app.utils.migration_wa import run_wa_migration
     run_wa_migration(db)
 
+    # Run user migration (ensures kaif@admin exists)
+    from app.utils.migration_users import run_user_migration
+    run_user_migration(db)
+
     # Setup indexes
     db.users.create_index([("username", pymongo.ASCENDING)], unique=True)
     db.users.create_index([("email", pymongo.ASCENDING)], unique=True)
