@@ -26,7 +26,15 @@ def create_app(config_name='default'):
     app.config['MONGO_URI'] = mongo_uri
 
     # Initialize CORS
-    CORS(app, origins=app.config.get('CORS_ORIGINS', '*'))
+    cors_origins = app.config.get('CORS_ORIGINS', ['*'])
+    if cors_origins != ['*']:
+        required_origins = [
+            'https://family-chat-frontend-tau.vercel.app',
+            'https://family-chat-frontend-eight.vercel.app',
+            'http://localhost:5173',
+        ]
+        cors_origins = list(dict.fromkeys([o.strip() for o in cors_origins if o.strip()] + required_origins))
+    CORS(app, origins=cors_origins)
 
     # Setup MongoDB connection
     global mongo_client
