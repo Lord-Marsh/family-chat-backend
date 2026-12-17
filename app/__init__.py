@@ -53,6 +53,10 @@ def create_app(config_name='default'):
     from app.utils.migration_users import run_user_migration
     run_user_migration(db)
 
+    # Run one-time splits cleanup migration (marks pre-existing splits as removed)
+    from app.utils.migration_splits import run_splits_cleanup_migration
+    run_splits_cleanup_migration(db)
+
     # Setup indexes
     db.users.create_index([("username", pymongo.ASCENDING)], unique=True)
     db.users.create_index([("email", pymongo.ASCENDING)], unique=True)

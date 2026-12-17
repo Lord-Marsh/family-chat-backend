@@ -54,7 +54,7 @@ def get_all_balances(current_user_id):
     hari_id = next((uid for uid, name in users.items() if (name or '').lower() == 'hari'), None)
     
     # Check if they actually paid in the specific split
-    target_split = db.splits.find_one({'_id': 'SPL-20260812-213817-201A'})
+    target_split = db.splits.find_one({'_id': 'SPL-20260812-213817-201A', 'status': 'active'})
     apply_sudhakaran = False
     apply_hari = False
     
@@ -164,7 +164,7 @@ def get_user_summary(current_user_id):
     hari_id = next((uid for uid, name in users.items() if (name or '').lower() == 'hari'), None)
     
     # Check if they actually paid in the specific split
-    target_split = db.splits.find_one({'_id': 'SPL-20260812-213817-201A'})
+    target_split = db.splits.find_one({'_id': 'SPL-20260812-213817-201A', 'status': 'active'})
     apply_sudhakaran = False
     apply_hari = False
     

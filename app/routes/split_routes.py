@@ -78,7 +78,7 @@ def get_splits(current_user_id):
     category = request.args.get('category')
     member = request.args.get('member')
     
-    query = {}
+    query = {'status': {'$ne': 'removed'}}
     if status and status != 'all':
         query['status'] = status
     if category:
@@ -115,7 +115,7 @@ def get_splits(current_user_id):
 @token_required
 def get_split(current_user_id, split_id):
     db = get_db()
-    split = db.splits.find_one({'_id': split_id})
+    split = db.splits.find_one({'_id': split_id, 'status': {'$ne': 'removed'}})
     if not split:
         return jsonify({'message': 'Split not found'}), 404
         
@@ -139,7 +139,7 @@ def update_split(current_user_id, split_id):
     db = get_db()
     data = request.get_json()
     
-    split = db.splits.find_one({'_id': split_id})
+    split = db.splits.find_one({'_id': split_id, 'status': {'$ne': 'removed'}})
     if not split:
         return jsonify({'message': 'Split not found'}), 404
         
@@ -187,7 +187,7 @@ def update_split(current_user_id, split_id):
 @token_required
 def delete_split(current_user_id, split_id):
     db = get_db()
-    split = db.splits.find_one({'_id': split_id})
+    split = db.splits.find_one({'_id': split_id, 'status': {'$ne': 'removed'}})
     if not split:
         return jsonify({'message': 'Split not found'}), 404
         
@@ -211,7 +211,7 @@ def settle_payment(current_user_id, split_id):
     data = request.get_json()
     settlement_id = data.get('settlementId')
     
-    split = db.splits.find_one({'_id': split_id})
+    split = db.splits.find_one({'_id': split_id, 'status': {'$ne': 'removed'}})
     if not split:
         return jsonify({'message': 'Split not found'}), 404
         
@@ -255,7 +255,7 @@ def revert_settlement(current_user_id, split_id, settlement_id):
     db = get_db()
     data = request.get_json() or {}
     
-    split = db.splits.find_one({'_id': split_id})
+    split = db.splits.find_one({'_id': split_id, 'status': {'$ne': 'removed'}})
     if not split:
         return jsonify({'message': 'Split not found'}), 404
         
